@@ -4,7 +4,7 @@
   "service": "app",
   "workspaceFolder": "/workspaces/${localWorkspaceFolderBasename}",
   "forwardPorts": [11434, 8080],
-  "postCreateCommand": "pip install --upgrade pip && if [ -f app/requirements.txt ]; then pip install -r app/requirements.txt; fi",
+  "postCreateCommand": "pip install --upgrade pip && if [ -f requirements.txt ]; then pip install -r requirements.txt; fi",
   "customizations": {
     "vscode": {
       "extensions": [
