@@ -1,3 +1,4 @@
+import os
 import io
 import re
 import logging
@@ -11,6 +12,10 @@ from bs4 import BeautifulSoup
 from IPython.display import display, Markdown
 
 logging.getLogger('pypdf').setLevel(logging.ERROR)
+
+DEFAULT_SEARXNG_HOST = 'http://localhost:8080'
+DEFAULT_OLLAMA_HOST = 'http://localhost:11434'
+DEFAULT_OLLAMA_API_KEY = 'OLLAMA'
 
 TOOL_ANSWER_TEMPLATE = (
 '```python\n'
@@ -145,7 +150,11 @@ def tool_call(client: ollama.Client, chat_model_name: str, past_messages: List[s
 
     return tool_name
 
-def web_search(query: str, searxng_host: str):
+def web_search(query: str):
+    """
+    Forwards the query to a web search engine and returns the matching results.  
+    """
+    searxng_host = os.environ.get('SEARXNG_HOST', DEFAULT_SEARXNG_HOST)
     response = requests.get(f'{searxng_host}/search', params={
         'q': query,
         'format': 'json',
@@ -216,6 +225,9 @@ def _parse_pdf_lines(content: bytes) -> list[str]:
     return lines
 
 def web_fetch(url: str) -> dict[str, Any]:
+    """
+    Sends an HTTP request to the URL and returns its textual content. 
+    """
     headers = {
         'User-Agent': 'MyCoolBot/1.0 (https://example.org/my-tool/; contact@example.org)',
         'Accept-Encoding': 'gzip',
@@ -250,3 +262,17 @@ def web_fetch(url: str) -> dict[str, Any]:
         'status_code': status_code,
         'content': '\n'.join(lines),
     }
+
+def ollama_connect_and_pull(model_name: str):
+    host = os.environ.get('OLLAMA_HOST', DEFAULT_OLLAMA_HOST)
+    auth = os.environ.get('OLLAMA_API_KEY', DEFAULT_OLLAMA_API_KEY)
+
+    client = ollama.Client(host=host, headers={
+        'Authorization': f'Bearer {auth}'
+    })
+
+    print(f'Pulling {model_name!r} onto {host!r}...')
+
+    client.pull(model_name)
+
+    return client
