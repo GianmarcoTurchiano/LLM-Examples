@@ -39,7 +39,7 @@ Il tempo d'uso del Codespace è limitato (vengono concesse 30 ore gratuite con l
 Ricordarsi di uscire dal Codespace quando non è in uso.
 
 1. In VSCode, premere `Ctrl+Shift+P` su Linux/Windows, oppure `Cmd+Shift+P` su MacOS;
-3. Cercare e selezionare "*Codespaces: Stop Current Codespace*";
+2. Cercare e selezionare "*Codespaces: Stop Current Codespace*";
 
 Per ricollegarsi ai Codespace precedentemente creati:
 
