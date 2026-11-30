@@ -17,6 +17,9 @@ services:
       - ollama_data:/root/.ollama
     ports:
       - "11434:11434"
+    environment:
+      - OLLAMA_LOAD_TIMEOUT=0
+      - OLLAMA_KEEP_ALIVE=-1
 
   searxng:
     image: searxng/searxng:latest
